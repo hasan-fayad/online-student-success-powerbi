@@ -20,6 +20,26 @@ Many students in online courses fail or withdraw, and instructors often notice t
 5. **Validation:** 25 checks on the final model, all passed.
 6. **Dashboard:** five pages (Overview, Socio-demographics, Engagement, Academic Performance, Early Warning) with synced course and semester slicers.
 
+## Dashboard
+
+**Overview**
+![Overview page](01_Overview.png)
+
+**Socio-demographics**
+![Socio-demographics page](02_Socio_demographic.png)
+
+**Engagement**
+![Engagement page](03_Engagement.png)
+
+**Academic Performance**
+![Academic Performance page](04_Academic.png)
+
+**Early Warning**
+![Early Warning page](05_Early_Warning.png)
+
+**Data model (star schema)**
+![Power BI data model](06_Data_Model.png)
+
 ## Key results
 - 52.8% of registrations ended in Fail or Withdrawn.
 - Students with no online activity in the first four weeks were 95.6% at risk, compared with 31.9% for highly active students.
@@ -40,4 +60,5 @@ Many students in online courses fail or withdraw, and instructors often notice t
 | `Team2_Final.pbix` | Power BI dashboard |
 | `Dax_Measures.txt` | All DAX measures |
 | `Team2_IEEE_Paper.pdf` | Research paper |
-| `images/` | Dashboard screenshots |
+| `01_Overview.png` to `05_Early_Warning.png` | Screenshots of the 5 dashboard pages |
+| `06_Data_Model.png` | Star schema data model |
