@@ -1,0 +1,35 @@
+[Measure]	[DAX]
+Total Registrations	COUNTROWS(Registrations)
+At-risk count	CALCULATE([Total Registrations], Registrations[AtRisk] = "Yes")
+At-risk %	DIVIDE([At-risk count], [Total Registrations])
+Pass rate	DIVIDE(CALCULATE([Total Registrations], Registrations[final_result] IN {"Pass","Distinction"}), [Total Registrations])
+Withdrawal rate	DIVIDE(CALCULATE([Total Registrations], Registrations[final_result] = "Withdrawn"), [Total Registrations])
+Avg score	AVERAGE(StudentScores[score])
+Final Result %	
+DIVIDE(
+    [Total Registrations],
+    CALCULATE(
+        [Total Registrations],
+        REMOVEFILTERS(Registrations[final_result])
+    )
+)
+Distinction rate	
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(Registrations),
+        Registrations[final_result] = "Distinction"
+    ),
+    [Total Registrations]
+)
+Top group at-risk %	MAXX(VALUES(Registrations[highest_education]), [At-risk %])
+Top group name	MAXX(TOPN(1, VALUES(Registrations[highest_education]), [At-risk %], DESC), Registrations[highest_education])
+Education gap	(MAXX(VALUES(Registrations[highest_education]), [At-risk %]) - MINX(VALUES(Registrations[highest_education]), [At-risk %])) * 100
+At-risk % No activity	CALCULATE([At-risk %], Registrations[EngagementBand] = "None")
+At-risk % High activity	CALCULATE([At-risk %], Registrations[EngagementBand] = "High")
+Total Registrations label	FORMAT([Total Registrations], "#,0")
+At-risk % (enrolled wk4)	CALCULATE([At-risk %], Registrations[StillEnrolledWk4] = "Yes")
+Late submission %	
+DIVIDE(
+    CALCULATE(COUNTROWS(StudentScores), StudentScores[SubmissionTiming] = "Late"),
+    CALCULATE(COUNTROWS(StudentScores), StudentScores[SubmissionTiming] IN {"Late", "On time"})
+)
